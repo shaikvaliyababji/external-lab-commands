@@ -1,0 +1,71 @@
+#verification
+  python3 --version
+if not there
+  sudo apt install -y python3 python3-pip python3-venv
+
+ansible –-version
+ if not there
+sudo add-apt-repository --yes --update ppa:ansible/ansible
+sudo apt install -y ansible
+
+kubectl version 
+ if not ther
+
+sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key | \
+sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+
+echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] \
+https://pkgs.k8s.io/core:/stable:/v1.30/deb/ /" | \
+sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+sudo apt update
+sudo apt install -y kubectl
+
+
+  
+
+
+#create folder
+mkdir foldername
+cd foldername
+
+# Set permissions and copy config to your user
+sudo chmod 644 /etc/rancher/k3s/k3s.yaml
+mkdir -p ~/.kube
+sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
+sudo chown $(id -u):$(id -g) ~/.kube/config
+
+# Verify K3s node is registered
+kubectl get nodes
+
+#run
+ansible-playbook -i inventory.ini playbook-deployment.yml
+
+#delete namespace
+kubectl delete namespace fullstack-app
+
+#delete individual pods 
+kubectl delete deployment backend-deployment -n fullstack-app
+
+#show running pods
+kubectl get pods -n fullstack
+
+#getcomplete details
+kubectl get all -n fullstack
+
+
+ ps aux | grep kubectl
+ ip addr show eth0 | grep inet
+
+#check logs
+kubectl logs -l app=backend -n fullstack -f
+
+#if ports not forwarded use this
+nohup kubectl port-forward svc/backend-service 30022:2000 -n fullstack-app >/tmp/backend.log 2>&1 &
+nohup kubectl port-forward svc/frontend-service 30021:80 -n fullstack-app >/tmp/frontend.log 2>&1 &
+
+
+
+
+

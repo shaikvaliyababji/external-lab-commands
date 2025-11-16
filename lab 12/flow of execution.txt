@@ -1,0 +1,24 @@
+create frontend backend docker images with git actions
+
+create k8 folder in work space in that past the fullstack-deployment.yml
+
+check current cluster is docker desktop or not by using powersherll 
+  command :-kubectl config get-contexts(if it is in not docker-desktop use below command to change)
+  command :-kubectl use-context docker-desktop
+
+remember in application. Properties we are using (mysql-service:3306) 
+
+important command in 12th lab to start Kubernetes cluster is 
+
+  command:- kubectl apply -f ./k8/fullstack-deployment.yml
+
+verify commands:-
+
+  kubectl get pods -n <namespace>
+  kubectl get all -n <namespace>
+
+to chack the logs 
+
+logs -f <name after using kubectl get pods command> -n <namespace>
+
+  

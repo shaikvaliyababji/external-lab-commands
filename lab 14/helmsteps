@@ -1,0 +1,27 @@
+after pushing docker images use these commands
+
+helm create <projectname>
+
+helm install <projectname> ./<path>
+
+helm update <projectname> ./<path>
+
+kubectl get all -n <namespace>
+
+kubectl delete namespace <namespace>
+
+------------------------helm with ingerss---------------------------------
+
+helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+
+helm repo update
+
+helm install ingress-nginx ingress-nginx/ingress-nginx --namespace ingress-nginx
+                            --create-namespace
+
+if above command leads to error like meta data nill then use this
+
+helm repo update
+helm uninstall ingress-nginx -n ingress-nginx --ignore-not-found
+
+helm install fullstack-app ./<directory> --create-namespace --namespace fullstack-app
